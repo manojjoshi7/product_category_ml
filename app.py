@@ -1,4 +1,18 @@
+'''
+In this specific code context, deciding not to use train_test_split is completely correct and logical.
 
+Usually, in machine learning, we split data into training and testing sets to check model accuracy, but your script's purpose and workflow are different. The main reasons for this are as follows:
+
+It is an active-learning and retraining system (Online/Incremental Learning)
+The primary job of this code is to continuously take new data from the user, immediately append it to a CSV file, and retrain the model on the entire updated dataset.
+
+Reason: Here, your main goal is not to test the model, but to continuously expand the model's knowledge base with every new input and make it better in real time.
+
+Maximized Data Utilization
+In e-commerce or product categorization, initial data can be very scarce or limited to begin with.
+
+Reason: If you use train_test_split here to reserve 20% or 30% of the data for testing, the model won't even be able to learn the patterns for those products. The more text variations Logistic Regression receives, the more accurate its predictions will be.
+'''
 import pandas as pd
 from pathlib import Path
 
